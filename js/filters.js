@@ -121,7 +121,7 @@
     ['f-area-min-slider', 'f-area-max-slider'].forEach(function (id) {
       el(id).min = min;
       el(id).max = max;
-      el(id).step = 50;
+      el(id).step = 1;
     });
   }
 
