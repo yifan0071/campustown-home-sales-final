@@ -172,7 +172,7 @@
   function barChart(canvasId, labels, datasets, options) {
     var horizontal = options.horizontal !== false;
     var valueLabel = options.valueLabel;
-    var valueFormat = options.valueFormat;
+    var valueFormat = options.valueFormat || function (v) { return String(v); };
     return new Chart(document.getElementById(canvasId), {
       type: 'bar',
       data: { labels: labels, datasets: datasets },

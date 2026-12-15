@@ -275,11 +275,15 @@
 
   // ---------- Setup ----------
 
+  // Each question runs on its own, so a problem in one does not stop the others.
   function runAll() {
-    runQ7();
-    runQ8();
-    runQ9();
-    runQ10();
+    [runQ7, runQ8, runQ9, runQ10].forEach(function (run) {
+      try {
+        run();
+      } catch (err) {
+        console.error(err);
+      }
+    });
   }
 
   function setup(allRows) {
