@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>College-Town Home Sales</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
   <header class="page-header">
-    <h1>College-Town Home Sales</h1>
+    <div class="header-row">
+      <h1>College-Town Home Sales</h1>
+      <button type="button" id="theme-toggle" class="theme-toggle">Dark mode</button>
+    </div>
     <p class="lede">Answers to Q1 to Q6, computed in your browser from 35,442 home sales near 11 university campuses.</p>
   </header>
 
@@ -82,6 +86,48 @@
         </div>
       </div>
       <p class="answer" id="explore-message">Loading the sales data…</p>
+
+      <div class="explore-grid">
+        <div>
+          <h3>Cities in these sales</h3>
+          <table class="data-table" id="city-table">
+            <thead>
+              <tr>
+                <th data-key="city" aria-sort="none"><button type="button" class="sort-btn">City<span class="sort-icon-slot"></span></button></th>
+                <th data-key="sales" aria-sort="none"><button type="button" class="sort-btn">Sales<span class="sort-icon-slot"></span></button></th>
+                <th data-key="median" aria-sort="none"><button type="button" class="sort-btn">Median sale price<span class="sort-icon-slot"></span></button></th>
+              </tr>
+            </thead>
+            <tbody id="city-body"></tbody>
+          </table>
+        </div>
+        <div>
+          <h3>Map of cities</h3>
+          <div id="city-map" class="map" role="img" aria-label="Map of college towns. Click a city to filter."></div>
+          <p class="note" id="map-note"></p>
+        </div>
+      </div>
+
+      <h3>Compare two places</h3>
+      <p class="note">This comparison uses all sales with a valid price. It does not use the filters above.</p>
+      <div class="controls">
+        <label>Place A
+          <select id="cmp-a"></select>
+        </label>
+        <label>Place B
+          <select id="cmp-b"></select>
+        </label>
+      </div>
+      <table class="data-table" id="cmp-table">
+        <thead>
+          <tr>
+            <th>Measure</th>
+            <th id="cmp-head-a"></th>
+            <th id="cmp-head-b"></th>
+          </tr>
+        </thead>
+        <tbody id="cmp-body"></tbody>
+      </table>
     </section>
 
     <section id="q1" class="question">
@@ -183,6 +229,8 @@
       <ul>
         <li><strong>Price rule:</strong> Q1, Q4, Q5 and Q6 use sales with a sale price from $10,000 to $5,000,000, inclusive. Q2 and Q3's first ranking use all rows.</li>
         <li><strong>Days on market:</strong> contract date minus list date, in days. Rows with a blank date are left out, because a blank is not zero.</li>
+        <li><strong>Explore filters:</strong> they change the Explore section, the city table and the map only. Q1 to Q6 always use all sales. A blank basement value counts as Unknown. The living-area filter applies once the range is narrower than the full data range, and a blank limit means no limit.</li>
+        <li><strong>Map and comparison:</strong> each city is placed at the median latitude and longitude of its sales. The comparison uses all sales with a valid price, not the Explore filters.</li>
         <li><strong>Missing values:</strong> blank prices and taxes are left out of the calculations that need them.</li>
         <li><strong>Geography:</strong> a city is its city and state. A campus area is the university column in the data.</li>
         <li><strong>Statistics:</strong> medians unless a question asks for a mean. When two places tie, all of them are reported.</li>
@@ -196,9 +244,13 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="js/analysis.js?v=4"></script>
-  <script src="js/interactive.js?v=4"></script>
-  <script src="js/filters.js?v=5"></script>
-  <script src="js/explore.js?v=5"></script>
+  <script src="js/theme.js?v=6"></script>
+  <script src="js/analysis.js?v=6"></script>
+  <script src="js/interactive.js?v=6"></script>
+  <script src="js/filters.js?v=6"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/results.js?v=6"></script>
+  <script src="js/map.js?v=6"></script>
+  <script src="js/explore.js?v=6"></script>
 </body>
 </html>

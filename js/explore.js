@@ -1,5 +1,6 @@
-// Round 3: the Explore section. Applies the filters from js/filters.js to the sales rows
-// and shows the key numbers. Q1 to Q6 always use all sales, so they are not affected.
+// Round 3: the Explore section. Applies the filters from js/filters.js to the sales rows,
+// shows the key numbers, and tells the table and map which sales match (explore-updated).
+// Q1 to Q6 always use all sales, so they are not affected.
 (function () {
   'use strict';
 
@@ -60,8 +61,18 @@
     msg.className = isError ? 'answer error' : 'answer';
   }
 
+  function showNoResults(message) {
+    el('k-median').textContent = '—';
+    el('k-count').textContent = '0';
+    setMessage(message, true);
+    document.dispatchEvent(new CustomEvent('explore-updated', { detail: [] }));
+  }
+
   function render() {
     var f = F.read();
+    // A blank area limit means "no limit", so it uses the data range.
+    if (f.areaMin === '') { f.areaMin = String(areaBounds.min); }
+    if (f.areaMax === '') { f.areaMax = String(areaBounds.max); }
     F.saveToURL(f);
 
     // Price limits are clipped to the price scope, and both ends are included.
@@ -69,30 +80,25 @@
     var priceHigh = f.priceMax === '' ? S.MAX_PRICE : Math.min(Number(f.priceMax), S.MAX_PRICE);
 
     if (priceLow > priceHigh) {
-      el('k-median').textContent = '—';
-      el('k-count').textContent = '0';
-      setMessage('The minimum price must be no more than the maximum. Prices are limited to ' +
-        S.fmtMoney(S.MIN_PRICE) + ' to ' + S.fmtMoney(S.MAX_PRICE) + '.', true);
+      showNoResults('The minimum price must be no more than the maximum. Prices are limited to ' +
+        S.fmtMoney(S.MIN_PRICE) + ' to ' + S.fmtMoney(S.MAX_PRICE) + '.');
       return;
     }
-    if (areaFilterOn(f) && Number(f.areaMin) > Number(f.areaMax)) {
-      el('k-median').textContent = '—';
-      el('k-count').textContent = '0';
-      setMessage('The minimum living area must be no more than the maximum.', true);
+    if (Number(f.areaMin) > Number(f.areaMax)) {
+      showNoResults('The minimum living area must be no more than the maximum.');
       return;
     }
 
     var matched = rows.filter(function (r) { return matches(r, f, priceLow, priceHigh); });
     if (matched.length === 0) {
-      el('k-median').textContent = '—';
-      el('k-count').textContent = '0';
-      setMessage('No sales match these filters. Try a wider range, or set a filter back to "Any".', true);
+      showNoResults('No sales match these filters. Try a wider range, or set a filter back to "Any".');
       return;
     }
 
     el('k-median').textContent = S.fmtMoney(S.median(matched.map(function (r) { return r.price; })));
     el('k-count').textContent = matched.length.toLocaleString('en-US');
     setMessage('Showing ' + matched.length.toLocaleString('en-US') + ' sales that match your filters.', false);
+    document.dispatchEvent(new CustomEvent('explore-updated', { detail: matched }));
   }
 
   function populate() {

@@ -310,4 +310,9 @@
   document.addEventListener('sales-data-ready', function (event) {
     setup(event.detail);
   });
+
+  // Redraws Q7 to Q10 so their chart colors match the theme.
+  document.addEventListener('theme-changed', function () {
+    if (rows.length > 0) { runAll(); }
+  });
 })();

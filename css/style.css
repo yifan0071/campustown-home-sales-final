@@ -6,6 +6,108 @@
   --panel: #ffffff;
   --line: #e2e8f0;
   --bg: #f8fafc;
+  --input-bg: #ffffff;
+  --alert: #b91c1c;
+  --chart-text: #1f2937;
+  --chart-grid: rgba(148, 163, 184, 0.25);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --panel: #111827;
+  --line: #334155;
+  --bg: #0b1220;
+  --input-bg: #1f2937;
+  --alert: #fca5a5;
+  --chart-text: #e5e7eb;
+  --chart-grid: rgba(148, 163, 184, 0.2);
+}
+
+/* Map tiles are light; invert them in dark mode so the map stays readable. */
+:root[data-theme="dark"] .leaflet-tile-pane {
+  filter: invert(0.92) hue-rotate(180deg) brightness(0.9);
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.theme-toggle {
+  font: inherit;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.theme-toggle:hover { border-color: var(--muted); }
+.theme-toggle:focus-visible,
+.sort-btn:focus-visible,
+.filters select:focus-visible,
+.filters input:focus-visible,
+.controls select:focus-visible,
+.controls input:focus-visible,
+.filters .reset:focus-visible {
+  outline: 3px solid var(--muted);
+  outline-offset: 2px;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.explore-grid h3,
+.question > h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+
+.map {
+  height: 340px;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.note { margin: 0.5rem 0; font-size: 0.875rem; color: var(--muted); }
+
+.sort-btn {
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sort-btn:hover { color: var(--muted); }
+.sort-icon { width: 0.9rem; height: 0.9rem; }
+.data-table tbody tr:hover { background: var(--bg); }
+.data-table th[aria-sort="ascending"],
+.data-table th[aria-sort="descending"] { color: var(--text); }
+
+@media (max-width: 700px) {
+  .explore-grid { grid-template-columns: 1fr; }
+  .map { height: 300px; }
+}
+
+@media (max-width: 600px) {
+  .data-table { font-size: 0.8rem; }
+  .data-table th, .data-table td { padding: 0.35rem 0.3rem; }
+  .sort-btn { gap: 0.2rem; }
+  .question h2 { font-size: 1.05rem; }
 }
 
 * { box-sizing: border-box; }
@@ -32,7 +134,7 @@ main,
 .lede { margin: 0; color: var(--muted); }
 
 .status { margin-top: 2rem; color: var(--muted); }
-.status.error { color: #b91c1c; font-weight: 600; }
+.status.error { color: var(--alert); font-weight: 600; }
 
 .question {
   margin-top: 2rem;
@@ -75,7 +177,7 @@ main,
   padding: 0.4rem 0.5rem;
   border: 1px solid var(--line);
   border-radius: 0.375rem;
-  background: #ffffff;
+  background: var(--input-bg);
   min-width: 10rem;
 }
 
@@ -121,7 +223,7 @@ main,
   padding: 0.4rem 0.5rem;
   border: 1px solid var(--line);
   border-radius: 0.375rem;
-  background: #ffffff;
+  background: var(--input-bg);
   width: 100%;
 }
 
@@ -152,7 +254,7 @@ main,
   padding: 0.45rem 0.9rem;
   border: 1px solid var(--line);
   border-radius: 0.375rem;
-  background: #ffffff;
+  background: var(--input-bg);
   color: var(--text);
   cursor: pointer;
   justify-self: start;
@@ -177,7 +279,7 @@ main,
 .key-label { font-size: 0.875rem; color: var(--muted); }
 .key-value { font-size: 1.6rem; font-weight: 600; }
 
-.answer.error { color: #b91c1c; }
+.answer.error { color: var(--alert); }
 
 .page-footer {
   margin-top: 3rem;

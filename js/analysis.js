@@ -14,8 +14,18 @@
   var ACCENT = '#b45309';
   var QUIET = '#94a3b8';
   var BLUE = '#1e40af';
-  var TEXT = '#1f2937';
-  var GRID = 'rgba(148, 163, 184, 0.25)';
+  // Chart text and grid colors come from the page theme (see css/style.css).
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+  function txt() { return cssVar('--chart-text'); }
+  function grid() { return cssVar('--chart-grid'); }
+
+  // Removes the chart already on a canvas, so it can be drawn again.
+  function destroyChart(canvasId) {
+    var old = Chart.getChart(document.getElementById(canvasId));
+    if (old) { old.destroy(); }
+  }
 
   var moneyFormat = new Intl.NumberFormat('en-US', {
     style: 'currency', currency: 'USD', maximumFractionDigits: 0
@@ -177,6 +187,7 @@
     var horizontal = options.horizontal !== false;
     var valueLabel = options.valueLabel;
     var valueFormat = options.valueFormat || function (v) { return String(v); };
+    destroyChart(canvasId);
     return new Chart(document.getElementById(canvasId), {
       type: 'bar',
       data: { labels: labels, datasets: datasets },
@@ -185,8 +196,8 @@
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { display: datasets.length > 1, labels: { color: TEXT } },
-          title: { display: true, text: options.title, color: TEXT, font: { size: 15 } },
+          legend: { display: datasets.length > 1, labels: { color: txt() } },
+          title: { display: true, text: options.title, color: txt(), font: { size: 15 } },
           tooltip: {
             callbacks: {
               label: function (ctx) {
@@ -198,14 +209,14 @@
         },
         scales: {
           x: {
-            title: { display: true, text: horizontal ? valueLabel : options.categoryLabel, color: TEXT },
-            ticks: { color: TEXT, callback: horizontal ? function (v) { return valueFormat(v); } : undefined },
-            grid: { color: GRID }
+            title: { display: true, text: horizontal ? valueLabel : options.categoryLabel, color: txt() },
+            ticks: { color: txt(), callback: horizontal ? function (v) { return valueFormat(v); } : undefined },
+            grid: { color: grid() }
           },
           y: {
-            title: { display: true, text: horizontal ? options.categoryLabel : valueLabel, color: TEXT },
-            ticks: { color: TEXT, callback: horizontal ? undefined : function (v) { return valueFormat(v); } },
-            grid: { color: GRID }
+            title: { display: true, text: horizontal ? options.categoryLabel : valueLabel, color: txt() },
+            ticks: { color: txt(), callback: horizontal ? undefined : function (v) { return valueFormat(v); } },
+            grid: { color: grid() }
           }
         }
       }
@@ -275,6 +286,7 @@
       fmtMoney(topCity.median) + '). ' + cause);
 
     var points = items.map(function (i) { return { x: i.median, y: i.mean, name: i.name }; });
+    destroyChart('q2-chart');
     new Chart(document.getElementById('q2-chart'), {
       type: 'scatter',
       data: {
@@ -290,7 +302,7 @@
         maintainAspectRatio: false,
         plugins: {
           legend: { display: false },
-          title: { display: true, text: 'Mean vs median sale price by city (all rows)', color: TEXT, font: { size: 15 } },
+          title: { display: true, text: 'Mean vs median sale price by city (all rows)', color: txt(), font: { size: 15 } },
           tooltip: {
             callbacks: {
               label: function (ctx) {
@@ -301,8 +313,8 @@
           }
         },
         scales: {
-          x: { title: { display: true, text: 'Median sale price (USD)', color: TEXT }, ticks: { color: TEXT, callback: function (v) { return fmtMoney(v); } }, grid: { color: GRID } },
-          y: { title: { display: true, text: 'Mean sale price (USD)', color: TEXT }, ticks: { color: TEXT, callback: function (v) { return fmtMoney(v); } }, grid: { color: GRID } }
+          x: { title: { display: true, text: 'Median sale price (USD)', color: txt() }, ticks: { color: txt(), callback: function (v) { return fmtMoney(v); } }, grid: { color: grid() } },
+          y: { title: { display: true, text: 'Mean sale price (USD)', color: txt() }, ticks: { color: txt(), callback: function (v) { return fmtMoney(v); } }, grid: { color: grid() } }
         }
       }
     });
@@ -356,6 +368,7 @@
         tension: 0
       };
     });
+    destroyChart('q3-chart');
     new Chart(document.getElementById('q3-chart'), {
       type: 'line',
       data: { labels: ['All rows', 'Valid price only'], datasets: datasets },
@@ -364,7 +377,7 @@
         maintainAspectRatio: false,
         plugins: {
           legend: { display: false },
-          title: { display: true, text: 'City rank by mean sale price, two rules', color: TEXT, font: { size: 15 } },
+          title: { display: true, text: 'City rank by mean sale price, two rules', color: txt(), font: { size: 15 } },
           tooltip: {
             callbacks: {
               label: function (ctx) { return ctx.dataset.label + ': rank ' + ctx.parsed.y; }
@@ -376,11 +389,11 @@
             reverse: true,
             min: 1,
             max: cities.length,
-            title: { display: true, text: 'Rank (1 = highest mean)', color: TEXT },
-            ticks: { color: TEXT, stepSize: 1 },
-            grid: { color: GRID }
+            title: { display: true, text: 'Rank (1 = highest mean)', color: txt() },
+            ticks: { color: txt(), stepSize: 1 },
+            grid: { color: grid() }
           },
-          x: { ticks: { color: TEXT }, grid: { color: GRID } }
+          x: { ticks: { color: txt() }, grid: { color: grid() } }
         }
       }
     });
@@ -493,6 +506,18 @@
 
   // ---------- Start ----------
 
+  var loadedRows = null;
+
+  // Draws Q1 to Q6. Runs again when the theme changes, so chart colors match.
+  function renderAll(rows) {
+    runQ1(rows);
+    runQ2(rows);
+    runQ3(rows);
+    runQ4(rows);
+    runQ5(rows);
+    runQ6(rows);
+  }
+
   function showError(message) {
     var status = document.getElementById('status');
     status.textContent = message;
@@ -511,12 +536,8 @@
       })
       .then(function (text) {
         var rows = parseCSV(text).map(toRecord);
-        runQ1(rows);
-        runQ2(rows);
-        runQ3(rows);
-        runQ4(rows);
-        runQ5(rows);
-        runQ6(rows);
+        loadedRows = rows;
+        renderAll(rows);
         var status = document.getElementById('status');
         status.textContent = '';
         status.className = 'status';
@@ -548,6 +569,10 @@
     fmtNum: fmtNum,
     barChart: barChart
   };
+
+  document.addEventListener('theme-changed', function () {
+    if (loadedRows) { renderAll(loadedRows); }
+  });
 
   document.addEventListener('DOMContentLoaded', start);
 })();
