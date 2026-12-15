@@ -11,9 +11,10 @@
   var DATA_URL = 'data/college_town_home_sales.csv';
   var MIN_PRICE = 10000;
   var MAX_PRICE = 5000000;
-  var ACCENT = '#b45309';
-  var QUIET = '#94a3b8';
-  var BLUE = '#1e40af';
+  // Palette colors are defined once, in css/style.css, and read here so charts match the page.
+  var ACCENT = cssVar('--accent') || '#b45309';
+  var QUIET = cssVar('--quiet') || '#94a3b8';
+  var BLUE = cssVar('--blue') || '#1e40af';
   // Chart text and grid colors come from the page theme (see css/style.css).
   function cssVar(name) {
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim();

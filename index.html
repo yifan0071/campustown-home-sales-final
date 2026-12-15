@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>College-Town Home Sales</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=7">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
@@ -15,6 +18,11 @@
       <button type="button" id="theme-toggle" class="theme-toggle">Dark mode</button>
     </div>
     <p class="lede">Answers to Q1 to Q6, computed in your browser from 35,442 home sales near 11 university campuses.</p>
+    <nav class="jump" aria-label="Page sections">
+      <a href="#explore">Explore</a>
+      <a href="#q1">Q1–Q10</a>
+      <a href="#methods">Data and methods</a>
+    </nav>
   </header>
 
   <main>
@@ -245,7 +253,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="js/theme.js?v=6"></script>
-  <script src="js/analysis.js?v=6"></script>
+  <script src="js/analysis.js?v=7"></script>
   <script src="js/interactive.js?v=6"></script>
   <script src="js/filters.js?v=6"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
