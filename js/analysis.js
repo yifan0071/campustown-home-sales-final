@@ -217,6 +217,8 @@
         indexAxis: horizontal ? 'y' : 'x',
         responsive: true,
         maintainAspectRatio: false,
+        // Room on the right for the value label of the longest bar.
+        layout: { padding: { right: horizontal ? 56 : 0, top: horizontal ? 0 : 16 } },
         plugins: {
           datalabels: {
             display: function (ctx) {
@@ -244,11 +246,18 @@
         },
         scales: {
           x: {
+            type: horizontal ? 'linear' : 'category',
             title: { display: true, text: horizontal ? valueLabel : options.categoryLabel, color: txt() },
-            ticks: { color: txt(), callback: horizontal ? function (v) { return valueFormat(v); } : undefined },
+            ticks: {
+              color: txt(),
+              maxRotation: 0,
+              autoSkipPadding: 12,
+              callback: horizontal ? function (v) { return valueFormat(v); } : undefined
+            },
             grid: { color: grid() }
           },
           y: {
+            type: horizontal ? 'category' : 'linear',
             title: { display: true, text: horizontal ? options.categoryLabel : valueLabel, color: txt() },
             ticks: { color: txt(), callback: horizontal ? undefined : function (v) { return valueFormat(v); } },
             grid: { color: grid() }
