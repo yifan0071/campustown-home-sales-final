@@ -52,6 +52,64 @@
       <div class="chart-box"><canvas id="q6-chart"></canvas></div>
     </section>
 
+    <section id="q7" class="question">
+      <h2>Q7. For a selected number of bedrooms, which city has the lowest median sale price?</h2>
+      <div class="controls">
+        <label>Bedrooms
+          <input type="number" id="q7-beds" min="0" max="20" step="1" value="3">
+        </label>
+      </div>
+      <p class="answer" id="q7-answer"></p>
+      <div class="chart-box tall"><canvas id="q7-chart"></canvas></div>
+      <table class="data-table" id="q7-table"></table>
+    </section>
+
+    <section id="q8" class="question">
+      <h2>Q8. For a selected price range, which city has the shortest median days on market?</h2>
+      <div class="controls">
+        <label>Minimum price
+          <input type="number" id="q8-min" min="0" step="1000" placeholder="10000">
+        </label>
+        <label>Maximum price
+          <input type="number" id="q8-max" min="0" step="1000" placeholder="5000000">
+        </label>
+      </div>
+      <p class="answer" id="q8-answer"></p>
+      <div class="chart-box tall"><canvas id="q8-chart"></canvas></div>
+      <table class="data-table" id="q8-table"></table>
+    </section>
+
+    <section id="q9" class="question">
+      <h2>Q9. For a selected city and year, how many sales were recorded in each month?</h2>
+      <div class="controls">
+        <label>City
+          <select id="q9-city"></select>
+        </label>
+        <label>Year
+          <select id="q9-year"></select>
+        </label>
+      </div>
+      <p class="answer" id="q9-answer"></p>
+      <div class="chart-box"><canvas id="q9-chart"></canvas></div>
+    </section>
+
+    <section id="q10" class="question">
+      <h2>Q10. For a selected campus area, budget and bedrooms, what is the median distance to campus?</h2>
+      <div class="controls">
+        <label>Campus area
+          <select id="q10-campus"></select>
+        </label>
+        <label>Maximum budget
+          <input type="number" id="q10-budget" min="0" step="1000" value="500000">
+        </label>
+        <label>Minimum bedrooms
+          <input type="number" id="q10-beds" min="0" max="20" step="1" value="2">
+        </label>
+      </div>
+      <p class="answer" id="q10-answer"></p>
+      <div class="chart-box"><canvas id="q10-chart"></canvas></div>
+    </section>
+
     <section id="methods" class="question">
       <h2>Data and methods</h2>
       <ul>
@@ -71,5 +129,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="js/analysis.js"></script>
+  <script src="js/interactive.js"></script>
 </body>
 </html>

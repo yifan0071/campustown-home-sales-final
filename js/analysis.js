@@ -81,6 +81,8 @@
       university: o.university,
       price: toNumber(o.sale_price),
       tax: toNumber(o.tax_annual_amount),
+      beds: toNumber(o.beds),
+      miles: toNumber(o.miles_to_campus),
       listDate: o.list_date,
       contractDate: o.contract_date,
       saleDate: o.sale_date
@@ -156,6 +158,11 @@
     return names.slice(0, -1).join(', ') + ', and ' + names[names.length - 1];
   }
 
+  // Picks the singular or plural word, so "is" and "are" match the number of names.
+  function pick(names, singular, plural) {
+    return names.length === 1 ? singular : plural;
+  }
+
   // ---------- Chart helpers ----------
 
   function setAnswer(id, html) {
@@ -217,7 +224,7 @@
     var top = extreme(items, 'max');
 
     setAnswer('q1-answer',
-      '<strong>' + joinNames(top.names) + '</strong> has the highest median sale price, at ' +
+      '<strong>' + joinNames(top.names) + '</strong> ' + pick(top.names, 'has', 'have') + ' the highest median sale price, at ' +
       fmtMoney(top.value) + '. The chart shows the median for all ' + items.length + ' cities, using sales from ' +
       fmtMoney(MIN_PRICE) + ' to ' + fmtMoney(MAX_PRICE) + '.');
 
@@ -259,7 +266,7 @@
     }
 
     setAnswer('q2-answer',
-      '<strong>' + joinNames(top.names) + '</strong> has the largest gap between mean and median, at ' +
+      '<strong>' + joinNames(top.names) + '</strong> ' + pick(top.names, 'has', 'have') + ' the largest gap between mean and median, at ' +
       fmtPct(top.value * 100) + ' of the median (mean ' + fmtMoney(topCity.mean) + ', median ' +
       fmtMoney(topCity.median) + '). ' + cause);
 
@@ -422,9 +429,10 @@
     var fast = extreme(items, 'min');
 
     setAnswer('q5-answer',
-      '<strong>' + joinNames(slow.names) + '</strong> is the slowest campus area, with a median of ' +
+      '<strong>' + joinNames(slow.names) + '</strong> ' + pick(slow.names, 'is', 'are') +
+      ' the slowest campus ' + pick(slow.names, 'area', 'areas') + ', with a median of ' +
       fmtNum(slow.value) + ' days on market. <strong>' + joinNames(fast.names) +
-      '</strong> is the fastest, with a median of ' + fmtNum(fast.value) +
+      '</strong> ' + pick(fast.names, 'is', 'are') + ' the fastest, with a median of ' + fmtNum(fast.value) +
       ' days. Days on market counts from list date to contract date, and rows with a blank date are left out.');
 
     var labels = sorted.map(function (i) { return i.name; });
@@ -458,8 +466,10 @@
     var low = extreme(items, 'min');
 
     setAnswer('q6-answer',
-      '<strong>' + joinNames(high.names) + '</strong> has the highest tax burden, at ' + fmtPct(high.value) +
-      ' of total sale price. <strong>' + joinNames(low.names) + '</strong> has the lowest, at ' + fmtPct(low.value) +
+      '<strong>' + joinNames(high.names) + '</strong> ' + pick(high.names, 'has', 'have') +
+      ' the highest tax burden, at ' + fmtPct(high.value) +
+      ' of total sale price. <strong>' + joinNames(low.names) + '</strong> ' + pick(low.names, 'has', 'have') +
+      ' the lowest, at ' + fmtPct(low.value) +
       '. The burden is total annual tax divided by total sale price for each campus area.');
 
     var labels = sorted.map(function (i) { return i.name; });
@@ -506,11 +516,34 @@
         var status = document.getElementById('status');
         status.textContent = '';
         status.className = 'status';
+        // Lets interactive.js (Q7 to Q10) start once the rows are ready.
+        document.dispatchEvent(new CustomEvent('sales-data-ready', { detail: rows }));
       })
       .catch(function (err) {
         showError('Something went wrong while loading the data: ' + err.message);
       });
   }
+
+  // Shared with js/interactive.js, so both files use the same rules and formats.
+  window.CampusSales = {
+    MIN_PRICE: MIN_PRICE,
+    MAX_PRICE: MAX_PRICE,
+    ACCENT: ACCENT,
+    QUIET: QUIET,
+    isValidPrice: isValidPrice,
+    daysOnMarket: daysOnMarket,
+    yearOf: yearOf,
+    median: median,
+    mean: mean,
+    groupBy: groupBy,
+    extreme: extreme,
+    joinNames: joinNames,
+    pick: pick,
+    fmtMoney: fmtMoney,
+    fmtPct: fmtPct,
+    fmtNum: fmtNum,
+    barChart: barChart
+  };
 
   document.addEventListener('DOMContentLoaded', start);
 })();
