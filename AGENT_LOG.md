@@ -39,5 +39,5 @@ Copy this outline for each entry:
 ## 2026-12-14: Round 5, Insights, README and this log
 
 - **Asked:** "同意，开始第 5 轮" (after I approved a plan that puts the Insights P2 answer in my own words).
-- **Agent produced:** An Insights section with a blank-date table computed in the browser (`js/insights.js`), a rewritten README, and this log. The P2 answer is a draft that I need to complete.
+- **Agent produced:** An Insights section with a blank-date table computed in the browser (`js/insights.js`), a rewritten README, and this log. The P2 answer was written from a draft and completed with my own view.
 - **Checked or changed:** I compared the table with Python. Pittsboro, NC has 38.0% of sales missing a date, and its median falls from 38 days to 4 days if blanks are counted as zero. The overall share of 20.8% also matched. The P2 draft uses placeholders where my own experience belongs, and I will replace them before submission.

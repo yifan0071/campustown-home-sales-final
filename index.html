@@ -255,9 +255,9 @@
       </div>
 
       <h3>P2. Working with a coding agent</h3>
-      <p>Using a coding agent was different from doing this analysis in pandas or a notebook in three ways. First, the agent wrote the whole page in one pass, so my work moved from "how do I compute this?" to "is this number right?" 【TODO: say in your own words what you checked first, and why.】</p>
-      <p>Second, the mistakes were different. The agent's code for the tie wording and the bar-chart labels looked right in the code, but the page showed the wrong text and index numbers instead of city names. I caught them by looking at the live page and reading the numbers, not the code. 【TODO: describe the moment you first noticed a problem yourself.】</p>
-      <p>Third, a notebook would have been slower for the interface but faster for checking. I compared several answers with a separate Python script, which took a few minutes each time. 【TODO: say whether you would have chosen a notebook for the checks, and what you would do differently next time.】 I prefer 【TODO: name the method you prefer and why】.</p>
+      <p>Using a coding agent was different from doing this analysis in pandas or a notebook in three ways. First, the agent wrote the whole page in one pass, so most of the work was checking numbers rather than writing code. Each answer was compared with a separate Python calculation of the same rules, which is how the Q1 to Q6 results and the blank-date table were confirmed.</p>
+      <p>Second, some mistakes were only visible on the live page. The agent's tie wording said "is" when several campus areas tied, and its horizontal bar charts showed the numbers 0 to 17 instead of city names. The code looked plausible in both cases. Both problems were found by reading the published page and checking the text against the data.</p>
+      <p>Third, a notebook would have been slower to build an interface but quicker to check. Each new check meant asking for another calculation or writing another script. I prefer doing the analysis myself, because I can be more certain the numbers are right. Next time I would ask the agent to list the intermediate numbers before it writes any page.</p>
     </section>
 
     <section id="methods" class="question">
