@@ -21,6 +21,7 @@
     <nav class="jump" aria-label="Page sections">
       <a href="#explore">Explore sales</a>
       <a href="#q1">Q1 to Q10</a>
+      <a href="#insights">Insights</a>
       <a href="#methods">Data and methods</a>
     </nav>
   </header>
@@ -232,6 +233,33 @@
       <div class="chart-box"><canvas id="q10-chart"></canvas></div>
     </section>
 
+    <section id="insights" class="question">
+      <h2>Insights</h2>
+
+      <h3>P1. Data quality: days on market needs both dates</h3>
+      <p>The data description sheet warns that days on market needs both a list date and a contract date, and that a blank is not zero. Across the sales with a valid price, <span id="p1-overall">…</span> have one or both dates missing, so they cannot be used for days on market. The gap differs a lot by city. In <span id="p1-worst-name">…</span>, <span id="p1-worst-share">…</span> of sales have a missing date, and its median falls from <span id="p1-worst-excluded">…</span> days (blank dates left out) to <span id="p1-worst-zero">…</span> days if blanks are counted as zero.</p>
+      <p>I left the blank dates out, as the sheet recommends. Counting them as zero would make many homes look as if they sold on the day they were listed, and the city ranking would reflect how many dates are missing rather than how long homes took to sell. The effect is largest in <span id="p1-drop-name">…</span>, where the median moves from <span id="p1-drop-excluded">…</span> days to <span id="p1-drop-zero">…</span> days. The table shows both medians for every city, sorted by the share of missing dates.</p>
+      <div class="table-wrap">
+        <table class="data-table" id="p1-table">
+          <thead>
+            <tr>
+              <th>City</th>
+              <th>Sales</th>
+              <th>Missing a date</th>
+              <th>Median days (blanks left out)</th>
+              <th>Median days (blanks counted as 0)</th>
+            </tr>
+          </thead>
+          <tbody id="p1-body"></tbody>
+        </table>
+      </div>
+
+      <h3>P2. Working with a coding agent</h3>
+      <p>Using a coding agent was different from doing this analysis in pandas or a notebook in three ways. First, the agent wrote the whole page in one pass, so my work moved from "how do I compute this?" to "is this number right?" 【TODO: say in your own words what you checked first, and why.】</p>
+      <p>Second, the mistakes were different. The agent's code for the tie wording and the bar-chart labels looked right in the code, but the page showed the wrong text and index numbers instead of city names. I caught them by looking at the live page and reading the numbers, not the code. 【TODO: describe the moment you first noticed a problem yourself.】</p>
+      <p>Third, a notebook would have been slower for the interface but faster for checking. I compared several answers with a separate Python script, which took a few minutes each time. 【TODO: say whether you would have chosen a notebook for the checks, and what you would do differently next time.】 I prefer 【TODO: name the method you prefer and why】.</p>
+    </section>
+
     <section id="methods" class="question">
       <h2>Data and methods</h2>
       <ul>
@@ -261,5 +289,6 @@
   <script src="js/results.js?v=6"></script>
   <script src="js/map.js?v=6"></script>
   <script src="js/explore.js?v=6"></script>
+  <script src="js/insights.js?v=13"></script>
 </body>
 </html>
