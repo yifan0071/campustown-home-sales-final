@@ -22,6 +22,27 @@
   function txt() { return cssVar('--chart-text'); }
   function grid() { return cssVar('--chart-grid'); }
 
+  // Shared chart look: Inter font, theme colors, and tooltips that match the page.
+  // Value labels show on highlighted bars only (see the datalabels option in barChart).
+  function setChartDefaults() {
+    Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+    Chart.defaults.color = txt();
+    Chart.defaults.borderColor = grid();
+    var tip = Chart.defaults.plugins.tooltip;
+    tip.backgroundColor = cssVar('--panel');
+    tip.titleColor = cssVar('--text');
+    tip.bodyColor = cssVar('--text');
+    tip.borderColor = cssVar('--line');
+    tip.borderWidth = 1;
+    tip.cornerRadius = 6;
+    tip.padding = 10;
+    tip.titleFont = { weight: '600' };
+    if (typeof ChartDataLabels !== 'undefined' && !Chart.registry.plugins.get('datalabels')) {
+      Chart.register(ChartDataLabels);
+    }
+    Chart.defaults.plugins.datalabels = { display: false };
+  }
+
   // Removes the chart already on a canvas, so it can be drawn again.
   function destroyChart(canvasId) {
     var old = Chart.getChart(document.getElementById(canvasId));
@@ -197,6 +218,17 @@
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
+          datalabels: {
+            display: function (ctx) {
+              var colors = ctx.dataset.backgroundColor;
+              return Array.isArray(colors) && colors[ctx.dataIndex] === ACCENT;
+            },
+            anchor: 'end',
+            align: 'end',
+            color: txt(),
+            font: { weight: '600' },
+            formatter: function (value) { return valueFormat(value); }
+          },
           legend: { display: datasets.length > 1, labels: { color: txt() } },
           title: { display: true, text: options.title, color: txt(), font: { size: 15 } },
           tooltip: {
@@ -511,6 +543,7 @@
 
   // Draws Q1 to Q6. Runs again when the theme changes, so chart colors match.
   function renderAll(rows) {
+    setChartDefaults();
     runQ1(rows);
     runQ2(rows);
     runQ3(rows);

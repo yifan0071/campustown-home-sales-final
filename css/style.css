@@ -163,6 +163,40 @@ h2, h3 { font-family: var(--font-head); font-weight: 600; }
 }
 
 .jump a:hover { color: var(--accent); }
+.jump a:focus-visible,
+.theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Selects get a matching arrow, not the browser default. */
+.filters select,
+.controls select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.1rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%236b7280' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  cursor: pointer;
+}
+
+.filters select:hover,
+.filters input:hover,
+.controls select:hover,
+.controls input:hover { border-color: var(--muted); }
+
+.filters input[type="range"],
+.controls input[type="range"] { accent-color: var(--accent); width: 100%; }
+
+/* Number inputs keep their padding and show focus. */
+.filters input[type="number"]:focus,
+.controls input[type="number"]:focus,
+.filters select:focus,
+.controls select:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.data-table caption { text-align: left; }
 .lede { margin: 0; color: var(--muted); }
 
 .status { margin-top: 2rem; color: var(--muted); }
