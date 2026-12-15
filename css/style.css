@@ -286,7 +286,7 @@ h2, h3 { font-family: var(--font-head); font-weight: 600; }
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   gap: 1rem;
-  align-items: end;
+  align-items: start;
   margin-bottom: 1.25rem;
 }
 
