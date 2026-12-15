@@ -252,14 +252,21 @@
               color: txt(),
               maxRotation: 0,
               autoSkipPadding: 12,
-              callback: horizontal ? function (v) { return valueFormat(v); } : undefined
+              callback: horizontal
+                ? function (v) { return valueFormat(v); }
+                : function (v) { return this.getLabelForValue(v); }
             },
             grid: { color: grid() }
           },
           y: {
             type: horizontal ? 'category' : 'linear',
             title: { display: true, text: horizontal ? options.categoryLabel : valueLabel, color: txt() },
-            ticks: { color: txt(), callback: horizontal ? undefined : function (v) { return valueFormat(v); } },
+            ticks: {
+              color: txt(),
+              callback: horizontal
+                ? function (v) { return this.getLabelForValue(v); }
+                : function (v) { return valueFormat(v); }
+            },
             grid: { color: grid() }
           }
         }
