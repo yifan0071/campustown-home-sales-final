@@ -220,7 +220,9 @@
         plugins: {
           datalabels: {
             display: function (ctx) {
-              var colors = ctx.dataset.backgroundColor;
+              var dataset = ctx && ctx.dataset;
+              if (!dataset) { return false; }
+              var colors = dataset.backgroundColor;
               return Array.isArray(colors) && colors[ctx.dataIndex] === ACCENT;
             },
             anchor: 'end',
