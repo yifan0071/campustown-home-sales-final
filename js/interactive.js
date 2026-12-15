@@ -106,7 +106,7 @@
 
     setAnswer('q7-answer',
       '<strong>' + S.joinNames(low.names) + '</strong> ' + S.pick(low.names, 'has', 'have') +
-      ' the lowest median sale price among ' + beds + '-bedroom homes, at ' + S.fmtMoney(low.value) +
+      ' the lowest median sale price among ' + beds + '-bedroom sales, at ' + S.fmtMoney(low.value) +
       ' (' + lowCity.n + ' sales). The table and chart show every city.');
 
     draw('q7-chart', sorted.map(function (i) { return i.name; }), [{

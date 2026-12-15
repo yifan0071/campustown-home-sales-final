@@ -218,7 +218,7 @@
         responsive: true,
         maintainAspectRatio: false,
         // Room on the right for the value label of the longest bar.
-        layout: { padding: { right: horizontal ? 56 : 0, top: horizontal ? 0 : 16 } },
+        layout: { padding: { right: horizontal ? 56 : 0, top: horizontal ? 0 : 26 } },
         plugins: {
           datalabels: {
             display: function (ctx) {
