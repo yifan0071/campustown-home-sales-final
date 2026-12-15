@@ -9,7 +9,7 @@ A public website that answers ten questions about 35,442 home sales near 11 univ
 - **Q1 to Q6** use the full dataset, with the price rule applied (sales from $10,000 to $5,000,000, inclusive):
   - Q1: which city has the highest median sale price;
   - Q2: which city's mean sale price is furthest above its median;
-  - Q3: how city rankings change when the price rule is applied;
+  - Q3: which cities change rank when sales outside the price range are removed;
   - Q4: how the median sale price changed by campus area from 2024 to 2025;
   - Q5: the median days on market by campus area;
   - Q6: annual property tax as a percent of sale price, by campus area.
