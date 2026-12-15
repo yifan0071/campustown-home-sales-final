@@ -1,0 +1,67 @@
+/* Round 1: basic layout. Design polish comes in a later round. */
+:root {
+  color-scheme: light;
+  --text: #1f2937;
+  --muted: #475569;
+  --panel: #ffffff;
+  --line: #e2e8f0;
+  --bg: #f8fafc;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.55;
+}
+
+.page-header,
+main,
+.page-footer {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.page-header { padding-top: 2.5rem; }
+.page-header h1 { margin: 0 0 0.25rem; font-size: 2rem; }
+.lede { margin: 0; color: var(--muted); }
+
+.status { margin-top: 2rem; color: var(--muted); }
+.status.error { color: #b91c1c; font-weight: 600; }
+
+.question {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.question h2 { margin: 0 0 0.5rem; font-size: 1.2rem; }
+.answer { margin: 0 0 1rem; }
+
+.chart-box {
+  position: relative;
+  height: 340px;
+  width: 100%;
+}
+
+.chart-box.tall { height: 520px; }
+
+.page-footer {
+  margin-top: 3rem;
+  padding-bottom: 2rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .chart-box { height: 300px; }
+  .chart-box.tall { height: 460px; }
+  .question { padding: 1rem; }
+}
