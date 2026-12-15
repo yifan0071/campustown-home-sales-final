@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>College-Town Home Sales</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
   <header class="page-header">
@@ -15,6 +15,74 @@
 
   <main>
     <p id="status" class="status">Loading the sales data…</p>
+
+    <section id="explore" class="question">
+      <h2>Explore sales</h2>
+      <p class="answer">These filters change this section only. Q1 to Q6 always use all sales, and Q7 to Q10 have their own inputs above.</p>
+      <form id="filters" class="filters">
+        <label>Campus area
+          <select id="f-campus"></select>
+        </label>
+        <label>City
+          <select id="f-city"></select>
+        </label>
+        <label>Year sold
+          <select id="f-year"></select>
+        </label>
+        <label>Bedrooms
+          <select id="f-beds">
+            <option value="any">Any</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6+">6 or more</option>
+          </select>
+        </label>
+        <label>Basement
+          <select id="f-basement">
+            <option value="any">Any</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="unknown">Unknown</option>
+          </select>
+        </label>
+        <fieldset class="range">
+          <legend>Sale price (USD)</legend>
+          <label>Minimum
+            <input type="number" id="f-price-min" min="0" step="1000" placeholder="10000">
+          </label>
+          <label>Maximum
+            <input type="number" id="f-price-max" min="0" step="1000" placeholder="5000000">
+          </label>
+        </fieldset>
+        <fieldset class="range">
+          <legend>Living area (sq ft)</legend>
+          <div class="range-pair">
+            <input type="range" id="f-area-min-slider" aria-label="Minimum living area slider">
+            <input type="number" id="f-area-min" min="0" step="50" aria-label="Minimum living area">
+          </div>
+          <div class="range-pair">
+            <input type="range" id="f-area-max-slider" aria-label="Maximum living area slider">
+            <input type="number" id="f-area-max" min="0" step="50" aria-label="Maximum living area">
+          </div>
+        </fieldset>
+        <button type="button" id="f-reset" class="reset">Reset filters</button>
+      </form>
+
+      <div class="key-numbers">
+        <div class="key">
+          <span class="key-label">Median sale price</span>
+          <span class="key-value" id="k-median">…</span>
+        </div>
+        <div class="key">
+          <span class="key-label">Sales</span>
+          <span class="key-value" id="k-count">…</span>
+        </div>
+      </div>
+      <p class="answer" id="explore-message">Loading the sales data…</p>
+    </section>
 
     <section id="q1" class="question">
       <h2>Q1. Which city has the highest median sale price?</h2>
@@ -128,7 +196,9 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="js/analysis.js?v=3"></script>
-  <script src="js/interactive.js?v=3"></script>
+  <script src="js/analysis.js?v=4"></script>
+  <script src="js/interactive.js?v=4"></script>
+  <script src="js/filters.js?v=4"></script>
+  <script src="js/explore.js?v=4"></script>
 </body>
 </html>

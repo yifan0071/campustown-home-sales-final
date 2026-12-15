@@ -83,6 +83,10 @@
       tax: toNumber(o.tax_annual_amount),
       beds: toNumber(o.beds),
       miles: toNumber(o.miles_to_campus),
+      area: toNumber(o.living_area_sqft),
+      basement: toNumber(o.has_basement),
+      lat: toNumber(o.latitude),
+      lon: toNumber(o.longitude),
       listDate: o.list_date,
       contractDate: o.contract_date,
       saleDate: o.sale_date
